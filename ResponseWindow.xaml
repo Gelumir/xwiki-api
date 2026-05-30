@@ -1,0 +1,40 @@
+<Window x:Class="XWikiApiTester.ResponseWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="API Response" Height="600" Width="900"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResizeWithGrip">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Request Info -->
+        <GroupBox Grid.Row="0" Header="Request" Margin="0,0,0,8">
+            <TextBox x:Name="TxtRequestInfo" IsReadOnly="True" FontFamily="Consolas" FontSize="12"
+                     BorderThickness="0" Background="Transparent" TextWrapping="Wrap" Margin="4"/>
+        </GroupBox>
+
+        <!-- Status -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Status: " FontWeight="Bold" VerticalAlignment="Center" FontSize="14"/>
+            <TextBlock x:Name="TxtStatusCode" VerticalAlignment="Center" FontSize="14"/>
+        </StackPanel>
+
+        <!-- Response Body -->
+        <GroupBox Grid.Row="2" Header="Response Body" Margin="0,0,0,8">
+            <TextBox x:Name="TxtResponse" AcceptsReturn="True" TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                     FontFamily="Consolas" FontSize="12" IsReadOnly="True"/>
+        </GroupBox>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Копировать ответ" Width="130" Margin="0,0,8,0" Click="BtnCopy_Click"/>
+            <Button Content="Закрыть" Width="80" IsDefault="True" Click="BtnClose_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
